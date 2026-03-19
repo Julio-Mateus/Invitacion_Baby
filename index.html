@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Shower Ian Leonardo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#f4f9ff;
+    overflow-x:hidden;
+    color:#444;
+}
+
+/* ☁️ NUBES */
+.cloud{
+    position:fixed;
+    width:180px;
+    opacity:0.6;
+    z-index:0;
+    animation:moveClouds linear infinite;
+}
+.cloud:nth-child(1){top:10%;animation-duration:60s;}
+.cloud:nth-child(2){top:40%;animation-duration:80s;}
+.cloud:nth-child(3){top:70%;animation-duration:100s;}
+
+@keyframes moveClouds{
+    from{transform:translateX(-200px);}
+    to{transform:translateX(120vw);}
+}
+
+/* 🎈 GLOBOS */
+.balloon{
+    position:fixed;
+    bottom:-100px;
+    width:40px;
+    opacity:0.7;
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(to bottom,#cde7ff,#ffffff);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    z-index:1;
+}
+
+.name{
+    font-family:'Great Vibes',cursive;
+    font-size:3.2em;
+    color:#5fa8d3;
+    border-right:3px solid #5fa8d3;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 3s steps(20) forwards,blink .7s infinite;
+}
+@keyframes typing{to{width:100%;}}
+@keyframes blink{50%{border-color:transparent;}}
+
+.btn{
+    margin-top:30px;
+    padding:12px 25px;
+    border-radius:30px;
+    background:#89c2ff;
+    color:white;
+    text-decoration:none;
+}
+
+/* SECCIONES */
+section{
+    padding:80px 20px;
+    text-align:center;
+}
+h2{color:#5fa8d3;}
+
+/* CONTADOR */
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+.box{
+    background:white;
+    padding:18px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* OSITO */
+.bear{
+    width:200px;
+    margin-top:20px;
+    animation:float 4s ease-in-out infinite;
+    filter:drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+}
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+/* ANIM SCROLL */
+.fade{
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s;
+}
+.fade.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* 🎵 BOTÓN FLOTANTE */
+#musicBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#5fa8d3;
+    color:white;
+    border:none;
+    border-radius:50%;
+    width:55px;
+    height:55px;
+    font-size:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    z-index:999;
+}
+
+/* PARTICULAS */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+/* 📱 MOBILE */
+@media(max-width:600px){
+    .name{font-size:2.2em;}
+    .bear{width:160px;}
+    .box{padding:12px;font-size:14px;}
+    section{padding:50px 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ☁️ NUBES -->
+<img src="soucer/414825.png" class="cloud">
+<img src="soucer/414825.png" class="cloud">
+<img src="soucer/414825.png" class="cloud">
+
+<!-- 🎈 GLOBOS -->
+<img src="soucer/Globo_Rojo.png" class="balloon" style="left:10%;animation-duration:12s;">
+<img src="soucer/Globo_Azul.png" class="balloon" style="left:50%;animation-duration:15s;">
+<img src="soucer/pngwing.com.png" class="balloon" style="left:80%;animation-duration:18s;">
+
+<!-- ✨ PARTICULAS -->
+<canvas id="particles"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="name">Ian Leonardo</div>
+    <p>Un pequeño milagro está en camino 👶</p>
+
+    <img class="bear" src="soucer/Osito.png">
+
+    <a href="#info" class="btn">Ver invitación</a>
+</section>
+
+<!-- MENSAJE -->
+<section class="fade">
+    <h2>Baby Shower</h2>
+    <p>Ian ya es amado incluso antes de nacer. Es un regalo de Dios, deseado con todo nuestro corazón y esperado con infinita ilusión.</p>
+</section>
+
+<!-- DETALLES -->
+<section id="info" class="fade">
+    <h2>Detalles</h2>
+    <p>📅 Domingo 26 de abril</p>
+    <p>⏰ 3:00 PM</p>
+    <p>📍 Calle 22 #11 - 34</p>
+</section>
+
+<!-- CONTADOR -->
+<section class="fade">
+    <h2>Cuenta regresiva</h2>
+    <div class="countdown">
+        <div class="box"><span id="d">0</span><br>Días</div>
+        <div class="box"><span id="h">0</span><br>Horas</div>
+        <div class="box"><span id="m">0</span><br>Min</div>
+    </div>
+</section>
+
+<!-- PADRES -->
+<section class="fade">
+    <p>Sus papás, con el corazón lleno de amor e ilusión, queremos invitarte a acompañarnos en este día tan especial:</p>
+    <h3>Paula Andrea Rodríguez <br> Kevin Leonardo Hernández</h3>
+</section>
+
+<!-- 🎵 AUDIO -->
+<audio id="music" autoplay loop muted>
+    <source src="soucer/SiempreEnMiCorazon.mp3">
+</audio>
+
+<button id="musicBtn">🔊</button>
+
+<script>
+// 🎵 MUSICA
+const music = document.getElementById("music");
+const btn = document.getElementById("musicBtn");
+
+// Estado
+let isPlaying = false;
+
+// Activar sonido en primer toque
+function enableSound() {
+    music.muted = false;
+    music.play();
+    isPlaying = true;
+    btn.innerText = "🔊";
+
+    // Solo se ejecuta una vez
+    document.removeEventListener("click", enableSound);
+}
+
+// Escuchar primer interacción
+document.addEventListener("click", enableSound);
+
+// Botón flotante
+btn.addEventListener("click", (e) => {
+    e.stopPropagation(); // evita conflicto con el click global
+
+    if (isPlaying) {
+        music.pause();
+        btn.innerText = "🔇";
+        isPlaying = false;
+    } else {
+        music.play();
+        music.muted = false;
+        btn.innerText = "🔊";
+        isPlaying = true;
+    }
+});
+
+// CONTADOR
+const date=new Date("April 26, 2026 15:00:00").getTime();
+setInterval(()=>{
+    let now=new Date().getTime();
+    let diff=date-now;
+    d.innerHTML=Math.floor(diff/(1000*60*60*24));
+    h.innerHTML=Math.floor((diff/(1000*60*60))%24);
+    m.innerHTML=Math.floor((diff/(1000*60))%60);
+},1000);
+
+// PARTICULAS
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let p=[];
+for(let i=0;i<50;i++){
+    p.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3});
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    p.forEach(e=>{
+        ctx.beginPath();
+        ctx.arc(e.x,e.y,e.r,0,Math.PI*2);
+        ctx.fillStyle="rgba(173,216,230,0.5)";
+        ctx.fill();
+        e.y+=0.5;
+        if(e.y>canvas.height){e.y=0;}
+    });
+}
+setInterval(draw,30);
+
+// SCROLL
+const f=document.querySelectorAll('.fade');
+const ob=new IntersectionObserver(e=>{
+    e.forEach(x=>{
+        if(x.isIntersecting){x.target.classList.add('visible');}
+    });
+});
+f.forEach(el=>ob.observe(el));
+</script>
+
+</body>
+</html>
